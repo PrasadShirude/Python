@@ -1,0 +1,9 @@
+A = [10,20,30]  # list
+B = (10,20,30)  # Tuple
+C = {10,20,30}  # Set
+D = {"a": 1, "b": 2}    # Dictonary
+
+print(type(A))
+print(type(B))
+print(type(C))
+print(type(D))

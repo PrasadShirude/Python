@@ -1,0 +1,3 @@
+Data = []
+
+no = int(input())

@@ -1,0 +1,10 @@
+def Addition(no1, no2):
+    return no1 + no2
+
+def main():
+    no1 = int(input("Enter no1: "))
+    no2 = int(input("Enter no2: "))
+    print("Sum of 2 number: ", Addition(no1, no2))
+
+main()
+print("End of application")

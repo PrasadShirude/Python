@@ -1,0 +1,111 @@
+Python Programming Assignment-4
+-------------------------------
+
+Q1. What is the difference between List and tuple in Python?
+	Explain in terms of:
+		Mutability
+		Memory
+		Performace
+		Use Cases
+A3: Both List and Tuple are used to store heterogenous elements in single variable.
+	Major difference between List and Tuple is, List is mutable whereas Tuple is immutable.
+	In Terms of:
+	a. Mutability: List can be modified after its creation, we can add, remove or update elements in list, where as in case of tuple once its created we cannot add, remove or updates
+	its elements.
+	Eg: List Example
+		li = [10,20,30]
+		li.append(40)
+		li.remove(20)
+		li[3] = 300
+		This is possible in list.
+		But in tuple
+		tup = (10,20,30)
+		tup[1] = 200	# This is not allowed
+	b. Memory: List is slower because its allocated extra memory to accommodate future elements, whereas Tuple is faster because its does not modify existing location it points to
+				newly created location.
+	c. Performace: List is slower because of slower creation and slower indexing whereas tuple is faster its fixed size and easy to iterate over
+	d. Use Cases: Use list when we need to change your collection at runtime. Use tuple when we want to represent fixed collection of values.
+----------------------------------------------------------------
+Q2. Why are tuple faster than than lists?
+	In which real-world scenario would you prefer a tuple over list?
+A2. Tuple is faster than list because list is mutable and tuple is immunitable, due to which once tuple is created we cant modify it so its easier to iterate over it whereas in case
+	of list its size gets changed everytime the size gets full after the extra space allocated for to accommodate new elements.
+	Real-world scenarios where is would use
+	Tuple:
+		Geographic Coordinates: As the geoprahic coordinates represents the fixed values, we dont want to change its values after creating hence tuple would be suitable.
+		Data Configuration: In application this values need to fixed before startup, so tuple would be suitable.
+
+----------------------------------------------------------------
+Q3. Predict the output:
+			lst = [10,20,30]
+			tpl = (10,20,30)
+			lst[0] = 100
+			tpl[0] = 100
+	Which line will raise an error and why?
+A4. Line no 4 will raise an because we trying to modify/update the tuple, which is immutable.
+	The error would be as below:
+		TypeError: 'tuple' object does not support item assignment
+----------------------------------------------------------------
+Q4: Explain why string are immutable in Python. What happens internally when you modify a string variable?
+A4: String are immuntable because they are mostly used in dictionary, to hash its key. Basic dict stores values in key value pair where key needs to be unique, so storing the string
+	as makes it easy to hash and store it, so the lookup operation because easy and values doesnt get lost.
+	Python internal stores the object in some data store, when some variable request same string its returns it reference it its already present or creates one and returns its reference similar like javas strin pool.
+
+----------------------------------------------------------------
+Q5: Predict the output:
+	s = "Python"
+	print(id(s))
+	s = s+"3"
+	print(id(s))
+	Explain the reason for change/ no change in id().
+A5. In the above code both prints will generate unique value because first string object which "Python" will have unique reference value as string immutable, when s+"3" operation is
+	performed python generates a new object in PyASCIIObjects and returns its reference, so second print will generate new value. 
+----------------------------------------------------------------
+
+Q6. What is dictionary in Python?
+	Explain:
+		Key-value pair
+		Why keys must be immutable
+		Why duplicate keys are not allowed
+A6. Dictionary stores data in key-value pairs to retrive the data faster and efficient.
+	keys must not be mutable because we find the element in the dict by providing its key, if the key value get changed we cant find the element easily in the memory, so storing the key as immutable value makes the lookup operation easy, we mostly use string as key in dict.
+	duplicate keys in dictionary are not allowed because when will provide the key to get the value from dict it will be more than one values which wont work for us.
+----------------------------------------------------------------
+
+Q7. Predict the output:
+	d = { 1: "One", 1: "One", 2: "Two"}
+	print(d)
+	Why does this happen?
+A7. Below output will be generated for given code snippet,
+		{1: 'One', 2: 'Two'}
+	This happens because what does dict does it while inserting the second element with 1:"One" key-value pair, it check if the key is already present in the dict, if it finds the
+	key its updates it value, if not it inserts the one.
+----------------------------------------------------------------
+Q8: What is the range data type in python? How is it different from the list of numbers?
+A8: Range data type represent a sequence of numbers and is commonly used in loops for iteration and generates values on demand.
+	Range is immutable built-in sequence data-type and list is mutable which is created by programmer. Range generates an list of integers as output
+	Syntax for range follows:
+	range(start, stop, step)
+		start and step are optional. if start is not provided then python assign its a default value as 0, and if step is not provided python sets its default value as 1.
+
+----------------------------------------------------------------
+Q9. Predict the output:
+	r = range(5)
+	print(r)
+	print(list(r))
+A9: Output of the given code snippet is:
+		[0, 1, 2, 3, 4]
+----------------------------------------------------------------
+Q10. What is the difference between:
+	range(1, 10)
+	range(1, 10, 2)
+	Explain the parameters.
+A10. Output of the given range would be:
+		range(1, 10): [1, 2, 3, 4, 5, 6, 7, 8, 9]
+		range(1, 10, 2): [1, 3, 5, 7, 9]
+		
+	Reason:
+		range(1,10) - this has start parameter as 1 and stop parameter as 10. it print the value from 1 to 9. Also note that start value is exclusive in range.
+		range(1,10,2) - this has start parameter = 1, stop parameter = 10 and step parameter = 2. It starts printing the values from 1, till stop value exclusivly and step value as 2
+		
+	

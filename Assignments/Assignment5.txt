@@ -1,0 +1,84 @@
+Python Programming Assignment-5
+-------------------------------
+
+Q1: What are bytes in Python? Why are they immutable? 
+A1: Bytes represents a immutable sequence of bytes, mostly used in file handling and networking. Its value ranges from 0 to 255.
+	Eg: b = bytes([22,11,41])
+	Syntax of bytes:
+		bytes(x, encoding, error)
+		
+		x - source use to created an bytes object. 
+			if its an integer, an empty bytes object of the specified size will be created.
+			if its an string, make sure to specify the encoding which should be applied on source.
+		encoding - if source is string, encoding should be specified.
+		error - Carries the reason if encoding fails.
+	Bytes in Python are immutable so that raw binary can be hashed, safely shared across functions or threads and stored efficiently in fixed memory.
+	Also, bytes are just string with b'...' in front of it.
+----------------------------------------------------------------
+Q2: Predict the output:
+	b = bytes([65,66,67])
+	print(b)
+	Explain how number are converted internally?
+A2: The output for the given code snippet will be,
+		b'ABC'
+	bytes() accepts an iterable of integers between 0 to 255, validates each value fits in a single unsigned byte(8 bites) and write their raw binary values into contiguous internal
+	C byte array. When values are printed python displays printable ASCII byte values (32-126) as their correcponding ASCII characters like 65='A', 66='B', 67='C' prefixed with b.
+	Values apart from range 32-126 are represented in \xhh hex escapes basically numbers are represent in hex-decimal format
+	If we try to entry byte which doesnt specific the bytes range 0-255 it throws TypeError.
+----------------------------------------------------------------
+Q3: What is the difference between bytes and bytearray? Mention mutability and use cases?
+A4: Difference bytes and bytearray is that bytes is immutable whereas bytearray is mutable version of bytes i.e data in bytearray are modidied/changed/updated. 
+	Due to bytes immutability its can be hashed and used in dictionary, whereas bytearray is not hashable if tried might generate TypeError. bytearray can used when we want to store binary data and modify it in-place without creating repeated copies such as reading chunks from network socket or patching binary file headers.
+	As bytes is immutable it stores in single fixed sized contiguous memory block.
+----------------------------------------------------------------
+Q4: Predict the output:
+	ba = bytearray([65,66,67])
+	ba[0]=97
+	print(ba)
+	Why is this allowed?
+A4: The output the given code snipprt will be:
+		bytearray(b'aBC')
+	This allowed because bytearray is mutable, we can modify the byte after creating the object.
+-----------------------------------------------------------------
+Q5: What is None in Python? 
+	Is it the same as 0, False, or empty string?
+A5: None data type in Python represents the absence of value. Its is commonly used as a placeholder or default return value. 
+	Its similar to null in Java.
+	Its not same as 0, False or empty string, None is dintinct object of its own data type - NoneType which represents complete absence of value whereas 0, false and empty string("") are actuall values which when used in 'if' condition can be evaluated to false.
+----------------------------------------------------------------
+Q6: Predit the output:
+	x = None
+	print(x)
+	print(type(x))
+	print( x == False)
+	Explain the results
+A7: print function will print value None
+	type(x) will print the class of x which it belongs - NoneType
+	x == False, will evaluate to False because x is of type None which means absence of value and False is the value, hence both are not equal.
+----------------------------------------------------------------
+Q7: What is the boolean data type in python? List all values that evaluate to False?
+A8: Boolean data type in python represent the two truth values: True or False. 
+	It is mainly used in decision making and conditional statements.
+	Internally it is stored as True->1 and False->0
+	In Python every object is considered True by default unless its values is itseld boolean False or absebce of value i.e None or zero of any numeric type 0->int, 0.0->float,
+	0j->complex, 0->Decimal, ""/''/''''''->empty string, []->empty list, ()-> empty tuple, b""->empty bytes, bytearray()->empty bytearray, {}->empty dictionary, set()->empty set,
+	range(0)->empty range
+----------------------------------------------------------------
+Q8: What is set in Python?
+A8: A set data type in python represent an unordered collection which stores unqiue values in it.
+	It is mainly used to remove the duplicate elements
+	Eg:
+		s = (10,20,30,10)
+		print(s)	# (10,20,30)
+----------------------------------------------------------------
+Q9: Predict the output:
+s = {10,20,30,10,20}
+print(s)
+Why are some values missing
+A9: The output for the given code snippet will be:
+	{10,20,30}
+	Why some values are missing is because set store unqiue elements only and remove the duplicate elements.
+----------------------------------------------------------------
+Q10: What is dynamic typing in Python?
+A10: Dynamic typing is concept which says we dont need to specific the type of variable during decleration, it sets the data type based on its values assigned to it.
+	 Python is one of the language which support dynamic data typing.

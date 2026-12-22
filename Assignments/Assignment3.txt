@@ -1,0 +1,128 @@
+Python Programming Assignment-3
+-------------------------------
+
+Q1. What is a user defined function?
+A3: User defined function is the function created by the programmer. Basically there are 2 types of function - Inbuilt and User-defined function. Inbuilt functions are the functions
+	by language which we are using like Python/C/C++/Java.
+	Systax for User-defined funcntion in Python follows:
+		def FunctionName(parameters):
+			# function body
+			# return value if any
+		
+	In the above systax:
+	def - Keyword is defines the start of the function
+	FunctionName - This should be the name of function, this should be followed with format like camelCase or any naming standard set by the team.
+	parameters - parameters are the input to the function to perform any operation if required. This is optional
+	: - Colon operator ends the functions header line, after this on the next line proper indentation should be followed as Python is indentation specific language.
+	function body - This includes the actual function logic, this should follow identation
+	
+----------------------------------------------------------------
+Q2. What is the difference between:
+		function with parameters
+		function without parameters
+	Give one example of each.
+A2. Function with parameters: Function which accept something and optionally returns some values
+	Eg:
+		Function which accepts parameter and return nothing
+			def printValue(value):
+				print("This is an example to demontrate the function which accepts parameter but returns nothing")
+				print("Parameters provided to this function is ", value)
+			
+		Function which accepts parameter and returns value
+			def returnSomeValue(value):
+				print("This is an example to demonstrate the function which accepts parameter and returns some value")
+				return value + 1
+		
+		Function which accepts no parameter
+			def funcWithNoParam():
+				print("This is exmaple to demonstrate the function which accepts no parameters")
+----------------------------------------------------------------
+Q3. Predict the output:
+	def fun():
+		x = 10
+		print(x)
+
+	fun()
+	print(x)			
+	Explain the reason.
+A3. This code snipper provided above throws an exception called -> NameError: name 'x' is not defined.
+	This exception is thrown because x is can local variable and we are tryinh to access it in the global scope.
+	
+----------------------------------------------------------------
+Q4. Write a function that does not return anything but prints a message. 
+	Explain the default return value of such a function.
+A4. def funcWithNoReturnValueAndPrintsMsg():
+		print("This is example to demontrate a function that does not return anything but prints a message")
+	
+	When the function returns nothing but prints something in it then in that case None as deafault value is retured from the function.
+----------------------------------------------------------------
+Q5. What is the difference between:
+		print()
+		return
+	Explain with function example.
+A5. print() display the message on the console for a human to read while return sends value back from a function so your code can store and read it.
+	
+	Eg:
+		def printSomeValue():
+			print("Some value")	# This will Some value on the standard output device which is console here.
+		
+		def returnExample(no1, no2):
+			return no1 + no2	# This will return value to the caller
+			
+		printSomeValue()
+		result = returnExample(10,20)
+		print(result)
+----------------------------------------------------------------
+Q7. Predict the output:
+a = 5;
+print(type(a))
+a = 5.5
+print(type(a))
+a = "Python"
+print(type(a))
+Explain what python feature does this demonstrate?
+----------------------------------------------------------------
+A7. <class 'int'>
+	<class 'float'>
+	<class 'str'>
+	
+	This demonstrate the dynamic typing feature of python. In Python, the type of a variable can change at a runtime, allowing variable to hold values of different types without changing its decleration.
+----------------------------------------------------------------
+Q8. Explain why the following code works without decleration
+		x = 100
+		Compare tbis with C or Java
+A8. This workd because of the Dynamic Type casting feature of Python. In Python, we dont need to declare the data type of variable while declaring the variable. Its type is decided
+	at runtime based upon the value assigned to the variable.
+	In C or Java, we need to explicity declare the data of the variable while decleration.
+----------------------------------------------------------------
+	
+Q9. What is the difference between:
+	x = 10
+	x = "Ten"
+	Is this allowed ? Why?
+A9. Difference in both decleration is the first time the variable x assigned int object and in second time its assigned str value. This is allowed in Python because x can store
+	value of any type, basically it stores the reference of the object.
+----------------------------------------------------------------
+Q10.Explain how Python manages memory automatically.
+	Why does the programmer not need to explicitly allocate or free memoty?
+A10. Python Memory Allocation:
+	a. Memory management in python involves a private heap containing all Python Objects and data structues. 
+	b. The management of this private heap is ensured internally by the Python memory mamanger. 
+	c. The Python memory manager has different components which deal with various dynamic storage management aspects like sharing, segmentation, preallocation or caching.
+	d. At the lowest level, a raw memory allocator ensures that there is enough space in the private heap for storing all Python related data by interacting with the memory manager
+	   of the operating system
+	e. On top of raw memory allocator, several object specific allocators operate on the same heap and implement distinct memory management policies adaptet to pecularities of
+		every object type. 
+		For example, integer objects are managed differently within the heap than string, tuples, or dictonaries because integer implies different storage requirements and
+		speed/storage tradeoffs.
+	f. The Python memory manager thus delegates some of the work to the object-specific allocators, but ensures that the latter operate within the bounds of private heap.
+	Why the programmer should not explicitly allocate or free memmory:
+	a. The management of the heap is performed by the interpreter itself and that the user has no control over it, even if the user regularly manipulate object pointers to memory
+	   blocks inside that heap.
+	b. The allocation of heap space for Python objects and other internal buffers is performed by the Memory Manager though Python/C API functions.
+	c. To avoid memory corruption, user should try to operate on Python objects with the functions exported by the C library: malloc(), calloc(), realloc(), and free(), because
+	   this will result in mixed calls between the C allocator and the Python memory manager with fatal consequences because they implement different algorithms and operate on
+	   different heaps.
+	
+	   
+				
